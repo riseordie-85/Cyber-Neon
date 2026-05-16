@@ -1,0 +1,802 @@
+/* ============================================================
+   FAFO Theme for Steam Deck — CSS Loader
+   Neon Pride flag accents on pure black.
+   
+   NOTE: Steam's React class names (e.g. _Abc123) can change
+   after Steam updates. When something breaks, use the CEF
+   debugger at localhost:8080 to find the new class name and
+   update the selector below. The CSS variable structure means
+   you only need to fix the selector, not the style rules.
+   ============================================================ */
+
+/* ============================================================
+   GLOBAL DESIGN TOKENS
+   All colors, fonts and effects live here.
+   Change a variable here and it updates everywhere.
+   ============================================================ */
+/* Load Bebas Neue from the theme folder */
+@font-face {
+  font-family: 'Bebas Neue';
+  src: url('/themes_custom/Cyber-Neon/BebasNeue-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+* {
+  font-family: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif !important;
+}
+
+/* ── LIBRARY GRID — STAY ON TOP ──────────────────────────────
+   Ensure library game covers are never covered by hero bg fix.
+   ──────────────────────────────────────────────────────── */
+.DGRkX_HYUzbFaqRysWQVi,
+._3vHkmRShhzwd67_MtEq8-n,
+.ZBBhezbBR4VJYysmVhF3_ {
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* ── FOOTER — TRANSPARENT ────────────────────────────────────
+   Class names confirmed via CEF debugger May 2026.
+   ──────────────────────────────────────────────────────── */
+#Footer,
+._3T1iFy2maYycwqgFuzERyf {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+/* ── GAME ROW — PIN TO BOTTOM OF SCREEN ─────────────────────
+   Confirmed class names via CEF debugger May 2026.
+   ──────────────────────────────────────────────────────── */
+.gamepadhome_RecentSection_39tNv {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  height: 100vh !important;
+  padding-bottom: 0 !important;
+}
+
+/* ── HERO BACKGROUND — FULL SCREEN ──────────────────────────
+   Scoped to the home screen recent games container only.
+   Class names confirmed via CEF debugger May 2026.
+   ──────────────────────────────────────────────────────── */
+._2_cRkGdbegoIbiRsy_-I7 .QNkOtW3xS-yj6LviWHvnd,
+._2_cRkGdbegoIbiRsy_-I7 ._30D-80Lg-Luy-KxOumBlaY {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 0 !important;
+}
+
+._2_cRkGdbegoIbiRsy_-I7 ._1R9r2OBCxAmtuUVrgBEUBw._1SRoxsfD-XkekIXfr0ofs3 {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+._2_cRkGdbegoIbiRsy_-I7 ._1R9r2OBCxAmtuUVrgBEUBw._1SRoxsfD-XkekIXfr0ofs3 img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+/* ── HIDE WHAT'S NEW / FRIENDS / RECOMMENDED / NEWS ─────────
+   Scoped to the home screen only via parent container.
+   Class names confirmed via CEF debugger May 2026.
+   ──────────────────────────────────────────────────────── */
+._39tNvaLedsTrVh0fFsP4Jm > ._3IBLc81yyL08OJ7rfKtF00._18zGL1e9n34BrE_eFXryjc {
+  display: none !important;
+}
+
+/* ── GAME TITLE CLIP FIX ─────────────────────────────────────
+   The title container has overflow-y: hidden and a fixed height
+   of 52px which clips Bebas Neue. We expand it and allow overflow.
+   Class names confirmed via CEF debugger May 2026.
+   ──────────────────────────────────────────────────────── */
+._2ADpTpv53dcY1uFpMWO1KT {
+  overflow-y: visible !important;
+  overflow: visible !important;
+}
+
+.ZkD6We6MqGbOsa9K3yiY3 {
+  height: auto !important;
+  min-height: 52px !important;
+  overflow: visible !important;
+  padding-top: 8px !important;
+}
+
+:root {
+  /* Pride flag neon palette */
+  --fafo-red:    #FF3B3B;
+  --fafo-orange: #FF8C00;
+  --fafo-yellow: #FFD700;
+  --fafo-green:  #00C94A;
+  --fafo-blue:   #1E90FF;
+  --fafo-violet: #BF5FFF;
+
+  /* Surfaces */
+  --fafo-black:   #000000;
+  --fafo-dark:    #080808;
+  --fafo-surface: #0f0f0f;
+  --fafo-border:  #1c1c1c;
+
+  /* Text */
+  --fafo-text-primary:   #ffffff;
+  --fafo-text-secondary: #888888;
+  --fafo-text-muted:     #444444;
+
+  /* Diagonal line shadow — used on game cover cards */
+  --fafo-shadow-size: 4px;
+
+  /* Rainbow gradient — used on accent bars and highlights */
+  --fafo-rainbow: linear-gradient(
+    to right,
+    var(--fafo-red),
+    var(--fafo-orange),
+    var(--fafo-yellow),
+    var(--fafo-green),
+    var(--fafo-blue),
+    var(--fafo-violet)
+  );
+
+  --fafo-font-title: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+  --fafo-font-body:  'Arial Narrow', Arial, sans-serif;
+
+  /* Dot pattern background */
+  --fafo-dots:
+    radial-gradient(circle, var(--fafo-red)    1.5px, transparent 1.5px),
+    radial-gradient(circle, var(--fafo-orange) 1.5px, transparent 1.5px),
+    radial-gradient(circle, var(--fafo-yellow) 1.5px, transparent 1.5px),
+    radial-gradient(circle, var(--fafo-green)  1.5px, transparent 1.5px),
+    radial-gradient(circle, var(--fafo-blue)   1.5px, transparent 1.5px),
+    radial-gradient(circle, var(--fafo-violet) 1.5px, transparent 1.5px);
+
+  /* Highlight — bright neon for focused/selected, black text on top */
+  --fafo-highlight: var(--fafo-orange);
+  --fafo-highlight-text: #000000;
+}
+
+/* ============================================================
+   GLOBAL BACKGROUNDS — black + pride dot pattern
+   ============================================================ */
+
+/* Main app shell — bigpicture tab */
+.basicappearance_BasicAppearance_2mhXd,
+#root,
+body {
+  background-color: var(--fafo-black) !important;
+  background-image: var(--fafo-dots) !important;
+  background-size: 72px 72px !important;
+  background-position: 0px 0px, 12px 12px, 24px 24px, 36px 36px, 48px 48px, 60px 60px !important;
+}
+
+/* ── GLOBAL FOCUS HIGHLIGHT ──────────────────────────────────
+   Neon border on menu items, tabs, and buttons only.
+   Game covers and containers are excluded.
+   ──────────────────────────────────────────────────────── */
+
+/* Neon highlight on left menu items when focused */
+._2w9TpQwxU7vcwaAbf3KGv_.gpfocus,
+._2w9TpQwxU7vcwaAbf3KGv_.gpfocuswithin {
+  background-color: var(--fafo-orange) !important;
+  color: var(--fafo-highlight-text) !important;
+  outline: 2px solid var(--fafo-orange) !important;
+}
+
+/* Unfocused left menu items — subtle border */
+._2w9TpQwxU7vcwaAbf3KGv_ {
+  color: var(--fafo-text-secondary) !important;
+  border-left: 3px solid transparent !important;
+  border: 1.5px solid rgba(255, 140, 0, 0.2) !important;
+  border-radius: 4px !important;
+  transition: color 0.15s, background-color 0.15s !important;
+}
+
+/* Neon highlight on QAM buttons when focused */
+.DialogButton.gpfocus,
+.DialogButton.gpfocuswithin,
+.cXzBZxhPBl7fZs9LODEnc.gpfocus,
+.cXzBZxhPBl7fZs9LODEnc.gpfocuswithin {
+  background-color: var(--fafo-orange) !important;
+  color: var(--fafo-highlight-text) !important;
+  outline: 2px solid var(--fafo-orange) !important;
+  border-color: var(--fafo-orange) !important;
+}
+
+/* Unfocused QAM buttons — subtle neon border */
+.DialogButton,
+.cXzBZxhPBl7fZs9LODEnc {
+  border: 1.5px solid rgba(255, 140, 0, 0.3) !important;
+  border-radius: 4px !important;
+  color: var(--fafo-text-secondary) !important;
+}
+
+
+
+/* Neon highlight on library tabs */
+._3eEbSktrstBdLk0dVpnKVI._3Gp1bACHx__POxmy6Gd3kG,
+._3eEbSktrstBdLk0dVpnKVI:focus {
+  background-color: var(--fafo-orange) !important;
+  color: var(--fafo-highlight-text) !important;
+  outline: 2px solid var(--fafo-orange) !important;
+  border-radius: 4px !important;
+}
+
+
+
+
+/* ============================================================
+   QUICK ACCESS MENU (Right Popout — QAM button)
+   Class names confirmed from the sample advanced theme.
+   ============================================================ */
+
+/* Main QAM container, title bar, and tabs */
+.quickaccessmenu_QuickAccessMenu_V0cr-,
+.quickaccessmenu_Title_34nl5,
+.quickaccessmenu_Tab_1S76C {
+  background: var(--fafo-black) !important;
+  background-image: var(--fafo-dots) !important;
+  background-size: 72px 72px !important;
+  background-position: 0px 0px, 12px 12px, 24px 24px, 36px 36px, 48px 48px, 60px 60px !important;
+}
+
+/* Remove default drop shadow on the title */
+.quickaccessmenu_Title_34nl5 {
+  box-shadow: none !important;
+}
+
+/* Tab strip — add a thin rainbow underline to the active tab */
+.quickaccessmenu_Tab_1S76C[class*="Selected"],
+.quickaccessmenu_Tab_1S76C[class*="selected"],
+.quickaccessmenu_Tab_1S76C:focus {
+  border-bottom: 2px solid var(--fafo-violet) !important;
+  color: var(--fafo-text-primary) !important;
+}
+
+/* QAM content panels */
+[class*="quickaccessmenu_"] {
+  background-color: var(--fafo-black) !important;
+  color: var(--fafo-text-primary) !important;
+}
+
+/* Rainbow top border on the QAM panel */
+.quickaccessmenu_QuickAccessMenu_V0cr-::before {
+  content: '';
+  display: block;
+  height: 2px;
+  background: var(--fafo-rainbow);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+/* Battery / performance tiles in QAM */
+[class*="quickaccesscontrols_"] {
+  background-color: var(--fafo-surface) !important;
+  border: 1px solid var(--fafo-border) !important;
+  color: var(--fafo-text-primary) !important;
+}
+
+/* Sliders (brightness, volume, etc.) */
+[class*="Slider_"] .range-thumb,
+[class*="slider_"] .range-thumb {
+  background: var(--fafo-violet) !important;
+}
+[class*="Slider_"] .range-track-fill,
+[class*="slider_"] .range-track-fill {
+  background: var(--fafo-violet) !important;
+}
+
+
+/* ============================================================
+   MAIN MENU (Left Popout — STEAM button)
+   Class names confirmed via CEF debugger May 2026.
+   ============================================================ */
+
+/* Main menu container background */
+#MainNavMenuContainer,
+._23IDiI-F_FxXotrgpY71r8 {
+  background-color: var(--fafo-black) !important;
+  background-image: var(--fafo-dots) !important;
+  background-size: 72px 72px !important;
+  background-position: 0px 0px, 12px 12px, 24px 24px, 36px 36px, 48px 48px, 60px 60px !important;
+  position: relative !important;
+}
+
+/* Rainbow top accent bar */
+._23IDiI-F_FxXotrgpY71r8::before {
+  content: '';
+  display: block;
+  height: 2px;
+  background: var(--fafo-rainbow);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+/* Each menu item */
+._2w9TpQwxU7vcwaAbf3KGv_ {
+  color: var(--fafo-text-secondary) !important;
+  border-left: 3px solid transparent !important;
+  transition: color 0.15s, border-color 0.15s !important;
+}
+
+/* Focused/active menu item — handled in GLOBAL FOCUS HIGHLIGHT above */
+
+/* Cycle border color through pride palette per item position */
+._1BbM8Qq8OL5N8gL4PYH397:nth-child(1) ._2w9TpQwxU7vcwaAbf3KGv_:focus,
+._1BbM8Qq8OL5N8gL4PYH397:nth-child(1) ._2w9TpQwxU7vcwaAbf3KGv_._10bq5BppQ3fcLqTNXms8yA { border-left: 3px solid var(--fafo-red) !important; }
+._1BbM8Qq8OL5N8gL4PYH397:nth-child(2) ._2w9TpQwxU7vcwaAbf3KGv_:focus,
+._1BbM8Qq8OL5N8gL4PYH397:nth-child(2) ._2w9TpQwxU7vcwaAbf3KGv_._10bq5BppQ3fcLqTNXms8yA { border-left: 3px solid var(--fafo-orange) !important; }
+._1BbM8Qq8OL5N8gL4PYH397:nth-child(3) ._2w9TpQwxU7vcwaAbf3KGv_:focus,
+._1BbM8Qq8OL5N8gL4PYH397:nth-child(3) ._2w9TpQwxU7vcwaAbf3KGv_._10bq5BppQ3fcLqTNXms8yA { border-left: 3px solid var(--fafo-yellow) !important; }
+._1BbM8Qq8OL5N8gL4PYH397:nth-child(4) ._2w9TpQwxU7vcwaAbf3KGv_:focus,
+._1BbM8Qq8OL5N8gL4PYH397:nth-child(4) ._2w9TpQwxU7vcwaAbf3KGv_._10bq5BppQ3fcLqTNXms8yA { border-left: 3px solid var(--fafo-green) !important; }
+._1BbM8Qq8OL5N8gL4PYH397:nth-child(5) ._2w9TpQwxU7vcwaAbf3KGv_:focus,
+._1BbM8Qq8OL5N8gL4PYH397:nth-child(5) ._2w9TpQwxU7vcwaAbf3KGv_._10bq5BppQ3fcLqTNXms8yA { border-left: 3px solid var(--fafo-blue) !important; }
+._1BbM8Qq8OL5N8gL4PYH397:nth-child(6) ._2w9TpQwxU7vcwaAbf3KGv_:focus,
+._1BbM8Qq8OL5N8gL4PYH397:nth-child(6) ._2w9TpQwxU7vcwaAbf3KGv_._10bq5BppQ3fcLqTNXms8yA { border-left: 3px solid var(--fafo-violet) !important; }
+
+
+
+
+/* ============================================================
+   BIG PICTURE / HOME SCREEN
+   Real class names confirmed via CEF debugger.
+   ============================================================ */
+
+/* Root BPM shell */
+[class*="bigpicture_"],
+[class*="steamdesktop_"],
+[class*="gamepadui_"] {
+  background-color: var(--fafo-black) !important;
+}
+
+/* Hero / background area — let the game art show through */
+[class*="GameBackgroundImage_"],
+[class*="gamebackground_"],
+[class*="HeroBackground_"],
+[class*="LibraryBackground_"] {
+  opacity: 0.45 !important;
+}
+
+/* Dark gradient overlay on hero so black bleeds through the bottom */
+[class*="GameBackgroundImage_"]::after,
+[class*="HeroBackground_"]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.05) 0%,
+    rgba(0,0,0,0.55) 55%,
+    #000000 100%
+  );
+  pointer-events: none;
+}
+
+/* ── THEME-WIDE FONT ─────────────────────────────────────────
+   Apply Bebas Neue globally and let it cascade everywhere.
+   Small UI text (descriptions, labels) gets a readable fallback.
+   ──────────────────────────────────────────────────────── */
+body,
+.BasicUI,
+.basicui_BasicUI_2mhXd {
+  font-family: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif !important;
+}
+
+/* Keep readable font for small descriptive text */
+[class*="description_"],
+[class*="Description_"],
+[class*="body_"],
+[class*="BodyText_"],
+[class*="DialogBodyText"],
+[class*="label_"],
+[class*="subtext_"],
+[class*="Caption_"] {
+  font-family: 'Arial Narrow', Arial, sans-serif !important;
+}
+
+/* ── GAME TITLE SIZE ─────────────────────────────────────────
+   Real title text is ._3CRLA2FFclTRCznNBgtiIH inside
+   ._3gwMkKp82bb5aZj4EeQnpi. We match BasicUI's specificity
+   exactly so our rule wins.
+   ──────────────────────────────────────────────────────── */
+.BasicUI ._3gwMkKp82bb5aZj4EeQnpi ._3CRLA2FFclTRCznNBgtiIH {
+  font-family: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif !important;
+  font-size: 72px !important;
+  font-weight: 400 !important;
+  letter-spacing: 3px !important;
+  line-height: 0.9 !important;
+  color: #ffffff !important;
+  text-shadow: 0 2px 40px rgba(0,0,0,0.9) !important;
+  text-transform: uppercase !important;
+}
+
+._26RbFDzzMplRhf211ujl5A {
+  overflow: visible !important;
+}
+
+/* ── GAME COVER WRAPPERS (confirmed class names) ────────────
+   ._1H3KfkJV5jxe2CR41DtUi0 = currently selected game cover
+   ._2IYf7aM4eYQ2Oh-ntmzHbm  = unselected game covers
+   ._24_AuLm54JVe1Zc0AApCDR  = the <img> inside each cover
+   ──────────────────────────────────────────────────────── */
+
+/* All cover wrappers — base style */
+._1H3KfkJV5jxe2CR41DtUi0,
+._2IYf7aM4eYQ2Oh-ntmzHbm {
+  border-radius: 4px !important;
+  position: relative !important;
+  overflow: visible !important;
+}
+
+/* Cover image itself — rounded corners */
+._24_AuLm54JVe1Zc0AApCDR {
+  border-radius: 4px !important;
+  display: block !important;
+}
+
+/* Neon border + diagonal shadow on ALL covers via nth-child cycling */
+._2IYf7aM4eYQ2Oh-ntmzHbm:nth-child(6n+1) ._24_AuLm54JVe1Zc0AApCDR,
+._1H3KfkJV5jxe2CR41DtUi0:nth-child(6n+1) ._24_AuLm54JVe1Zc0AApCDR {
+  outline: 1.5px solid var(--fafo-red) !important;
+  box-shadow: 5px 5px 0 0 var(--fafo-red) !important;
+}
+._2IYf7aM4eYQ2Oh-ntmzHbm:nth-child(6n+2) ._24_AuLm54JVe1Zc0AApCDR,
+._1H3KfkJV5jxe2CR41DtUi0:nth-child(6n+2) ._24_AuLm54JVe1Zc0AApCDR {
+  outline: 1.5px solid var(--fafo-orange) !important;
+  box-shadow: 5px 5px 0 0 var(--fafo-orange) !important;
+}
+._2IYf7aM4eYQ2Oh-ntmzHbm:nth-child(6n+3) ._24_AuLm54JVe1Zc0AApCDR,
+._1H3KfkJV5jxe2CR41DtUi0:nth-child(6n+3) ._24_AuLm54JVe1Zc0AApCDR {
+  outline: 1.5px solid var(--fafo-yellow) !important;
+  box-shadow: 5px 5px 0 0 var(--fafo-yellow) !important;
+}
+._2IYf7aM4eYQ2Oh-ntmzHbm:nth-child(6n+4) ._24_AuLm54JVe1Zc0AApCDR,
+._1H3KfkJV5jxe2CR41DtUi0:nth-child(6n+4) ._24_AuLm54JVe1Zc0AApCDR {
+  outline: 1.5px solid var(--fafo-green) !important;
+  box-shadow: 5px 5px 0 0 var(--fafo-green) !important;
+}
+._2IYf7aM4eYQ2Oh-ntmzHbm:nth-child(6n+5) ._24_AuLm54JVe1Zc0AApCDR,
+._1H3KfkJV5jxe2CR41DtUi0:nth-child(6n+5) ._24_AuLm54JVe1Zc0AApCDR {
+  outline: 1.5px solid var(--fafo-blue) !important;
+  box-shadow: 5px 5px 0 0 var(--fafo-blue) !important;
+}
+._2IYf7aM4eYQ2Oh-ntmzHbm:nth-child(6n+6) ._24_AuLm54JVe1Zc0AApCDR,
+._1H3KfkJV5jxe2CR41DtUi0:nth-child(6n+6) ._24_AuLm54JVe1Zc0AApCDR {
+  outline: 1.5px solid var(--fafo-violet) !important;
+  box-shadow: 5px 5px 0 0 var(--fafo-violet) !important;
+}
+
+/* Selected cover — brighter, slightly larger */
+._1H3KfkJV5jxe2CR41DtUi0 ._24_AuLm54JVe1Zc0AApCDR {
+  outline-width: 2.5px !important;
+  transform: scale(1.03) !important;
+}
+
+/* Diagonal line shadow pseudo-element on cover wrappers
+   Now that we have the real wrapper class names this will work. */
+._2IYf7aM4eYQ2Oh-ntmzHbm::after,
+._1H3KfkJV5jxe2CR41DtUi0::after {
+  content: '' !important;
+  position: absolute !important;
+  inset: 5px -6px -6px 5px !important;
+  z-index: -1 !important;
+  border-radius: 4px !important;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 3px,
+    var(--fafo-red) 3px,
+    var(--fafo-red) 5px
+  ) !important;
+  opacity: 0.5 !important;
+}
+
+/* Match diagonal shadow color to border color per nth-child */
+._2IYf7aM4eYQ2Oh-ntmzHbm:nth-child(6n+1)::after,
+._1H3KfkJV5jxe2CR41DtUi0:nth-child(6n+1)::after {
+  background-image: repeating-linear-gradient(-45deg, transparent, transparent 3px, var(--fafo-red) 3px, var(--fafo-red) 5px) !important;
+}
+._2IYf7aM4eYQ2Oh-ntmzHbm:nth-child(6n+2)::after,
+._1H3KfkJV5jxe2CR41DtUi0:nth-child(6n+2)::after {
+  background-image: repeating-linear-gradient(-45deg, transparent, transparent 3px, var(--fafo-orange) 3px, var(--fafo-orange) 5px) !important;
+}
+._2IYf7aM4eYQ2Oh-ntmzHbm:nth-child(6n+3)::after,
+._1H3KfkJV5jxe2CR41DtUi0:nth-child(6n+3)::after {
+  background-image: repeating-linear-gradient(-45deg, transparent, transparent 3px, var(--fafo-yellow) 3px, var(--fafo-yellow) 5px) !important;
+}
+._2IYf7aM4eYQ2Oh-ntmzHbm:nth-child(6n+4)::after,
+._1H3KfkJV5jxe2CR41DtUi0:nth-child(6n+4)::after {
+  background-image: repeating-linear-gradient(-45deg, transparent, transparent 3px, var(--fafo-green) 3px, var(--fafo-green) 5px) !important;
+}
+._2IYf7aM4eYQ2Oh-ntmzHbm:nth-child(6n+5)::after,
+._1H3KfkJV5jxe2CR41DtUi0:nth-child(6n+5)::after {
+  background-image: repeating-linear-gradient(-45deg, transparent, transparent 3px, var(--fafo-blue) 3px, var(--fafo-blue) 5px) !important;
+}
+._2IYf7aM4eYQ2Oh-ntmzHbm:nth-child(6n+6)::after,
+._1H3KfkJV5jxe2CR41DtUi0:nth-child(6n+6)::after {
+  background-image: repeating-linear-gradient(-45deg, transparent, transparent 3px, var(--fafo-violet) 3px, var(--fafo-violet) 5px) !important;
+}
+
+
+/* ============================================================
+   LIBRARY SCREEN
+   ============================================================ */
+
+[class*="libraryroot_"],
+[class*="LibraryRoot_"],
+[class*="libraryleft_"],
+[class*="LibraryLeft_"] {
+  background-color: var(--fafo-black) !important;
+}
+
+/* Sidebar */
+[class*="LibrarySidebar_"],
+[class*="librarysidebar_"] {
+  background-color: var(--fafo-dark) !important;
+  border-right: 1px solid var(--fafo-border) !important;
+}
+
+/* Sidebar items */
+[class*="LibrarySidebar_"] [class*="Item_"],
+[class*="librarysidebar_"] [class*="item_"] {
+  color: var(--fafo-text-muted) !important;
+}
+[class*="LibrarySidebar_"] [class*="Item_"]:focus,
+[class*="LibrarySidebar_"] [class*="Item_"][class*="Selected_"] {
+  color: var(--fafo-text-primary) !important;
+  background: var(--fafo-surface) !important;
+  border-left: 3px solid var(--fafo-green) !important;
+}
+
+/* Library game grid covers — same neon border/shadow as home */
+[class*="LibraryGameCover_"],
+[class*="librarygamecover_"],
+[class*="gamecover_GameCover_"],
+[class*="GameCover_"] {
+  border-radius: 4px !important;
+  border: 1.5px solid var(--fafo-red) !important;
+  box-shadow: 4px 4px 0 0 var(--fafo-red) !important;
+}
+[class*="LibraryGameCover_"]:nth-child(6n+2),
+[class*="GameCover_"]:nth-child(6n+2) {
+  border-color: var(--fafo-orange) !important;
+  box-shadow: 4px 4px 0 0 var(--fafo-orange) !important;
+}
+[class*="LibraryGameCover_"]:nth-child(6n+3),
+[class*="GameCover_"]:nth-child(6n+3) {
+  border-color: var(--fafo-yellow) !important;
+  box-shadow: 4px 4px 0 0 var(--fafo-yellow) !important;
+}
+[class*="LibraryGameCover_"]:nth-child(6n+4),
+[class*="GameCover_"]:nth-child(6n+4) {
+  border-color: var(--fafo-green) !important;
+  box-shadow: 4px 4px 0 0 var(--fafo-green) !important;
+}
+[class*="LibraryGameCover_"]:nth-child(6n+5),
+[class*="GameCover_"]:nth-child(6n+5) {
+  border-color: var(--fafo-blue) !important;
+  box-shadow: 4px 4px 0 0 var(--fafo-blue) !important;
+}
+[class*="LibraryGameCover_"]:nth-child(6n+6),
+[class*="GameCover_"]:nth-child(6n+6) {
+  border-color: var(--fafo-violet) !important;
+  box-shadow: 4px 4px 0 0 var(--fafo-violet) !important;
+}
+
+
+/* ============================================================
+   COLLECTIONS SCREEN
+   ============================================================ */
+
+[class*="collection_"],
+[class*="Collection_"] {
+  background-color: var(--fafo-black) !important;
+  color: var(--fafo-text-primary) !important;
+}
+
+/* Collection header / name */
+[class*="CollectionName_"],
+[class*="collectionname_"],
+[class*="CollectionTitle_"] {
+  font-family: var(--fafo-font-title) !important;
+  font-size: 28px !important;
+  letter-spacing: 1px !important;
+  color: var(--fafo-text-primary) !important;
+}
+
+/* Collection cards */
+[class*="CollectionRow_"],
+[class*="collectionrow_"] {
+  background: var(--fafo-dark) !important;
+  border: 1px solid var(--fafo-border) !important;
+  border-radius: 6px !important;
+  margin-bottom: 10px !important;
+}
+
+/* Left accent color per collection row — cycles through Pride palette */
+[class*="CollectionRow_"]:nth-child(6n+1) { border-left: 3px solid var(--fafo-red) !important; }
+[class*="CollectionRow_"]:nth-child(6n+2) { border-left: 3px solid var(--fafo-orange) !important; }
+[class*="CollectionRow_"]:nth-child(6n+3) { border-left: 3px solid var(--fafo-yellow) !important; }
+[class*="CollectionRow_"]:nth-child(6n+4) { border-left: 3px solid var(--fafo-green) !important; }
+[class*="CollectionRow_"]:nth-child(6n+5) { border-left: 3px solid var(--fafo-blue) !important; }
+[class*="CollectionRow_"]:nth-child(6n+6) { border-left: 3px solid var(--fafo-violet) !important; }
+
+
+/* ============================================================
+   GAME DETAIL PAGE
+   ============================================================ */
+
+[class*="GamePage_"],
+[class*="gamepage_"],
+[class*="AppDetailPage_"],
+[class*="appdetailpage_"] {
+  background-color: var(--fafo-black) !important;
+}
+
+/* Large game title on detail page */
+[class*="GamePage_"] [class*="GameName_"],
+[class*="GamePage_"] [class*="AppName_"],
+[class*="appdetailpage_"] [class*="AppName_"],
+[class*="AppDetailName_"],
+[class*="appdetailname_"] {
+  font-family: var(--fafo-font-title) !important;
+  font-size: clamp(40px, 7vw, 80px) !important;
+  font-weight: 400 !important;
+  letter-spacing: 2px !important;
+  line-height: 0.9 !important;
+  color: var(--fafo-text-primary) !important;
+}
+
+/* Hero screenshot / artwork on game page */
+[class*="AppDetailHero_"],
+[class*="appdetailhero_"],
+[class*="HeroImageHolder_"] {
+  opacity: 0.45 !important;
+}
+[class*="AppDetailHero_"]::after,
+[class*="appdetailhero_"]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0) 0%,
+    rgba(0,0,0,0.5) 55%,
+    #000 100%
+  );
+  pointer-events: none;
+}
+
+/* Game meta tags (genre, features, etc.) */
+[class*="AppTag_"],
+[class*="apptag_"] {
+  background: var(--fafo-surface) !important;
+  border: 1px solid var(--fafo-border) !important;
+  color: var(--fafo-text-secondary) !important;
+  border-radius: 2px !important;
+  font-family: var(--fafo-font-body) !important;
+  font-size: 11px !important;
+  letter-spacing: 1px !important;
+}
+
+/* Steam Deck Verified tag — green accent */
+[class*="AppTag_"][class*="Verified_"],
+[class*="CompatibilityBadge_"] {
+  border-color: var(--fafo-green) !important;
+  color: var(--fafo-green) !important;
+}
+
+/* Play button */
+[class*="PlayBtn_"],
+[class*="playbtn_"],
+[class*="PlayButton_"] {
+  background: var(--fafo-green) !important;
+  color: #000 !important;
+  font-family: var(--fafo-font-title) !important;
+  font-size: 20px !important;
+  letter-spacing: 1px !important;
+  border: none !important;
+  border-radius: 4px !important;
+}
+
+/* Secondary action buttons */
+[class*="SecondaryBtn_"],
+[class*="ActionBtn_"]:not([class*="Play"]) {
+  background: var(--fafo-surface) !important;
+  border: 1px solid var(--fafo-border) !important;
+  color: var(--fafo-text-secondary) !important;
+}
+
+/* Screenshots strip */
+[class*="Screenshot_"],
+[class*="screenshot_"] {
+  border: 1px solid var(--fafo-border) !important;
+  border-radius: 4px !important;
+}
+
+
+/* ============================================================
+   GENERAL UI ELEMENTS
+   Buttons, scrollbars, dialogs, notifications
+   ============================================================ */
+
+/* Scrollbars — thin and dark */
+::-webkit-scrollbar { width: 4px !important; height: 4px !important; }
+::-webkit-scrollbar-track { background: var(--fafo-black) !important; }
+::-webkit-scrollbar-thumb { background: var(--fafo-border) !important; border-radius: 2px !important; }
+::-webkit-scrollbar-thumb:hover { background: var(--fafo-violet) !important; }
+
+/* Modal / dialog overlays */
+[class*="ModalOverlay_"],
+[class*="Dialog_"],
+[class*="dialog_"] {
+  background: var(--fafo-dark) !important;
+  border: 1px solid var(--fafo-border) !important;
+}
+
+/* Notification toasts */
+[class*="notificationtoast_"],
+[class*="NotificationToast_"] {
+  background: var(--fafo-dark) !important;
+  border-left: 3px solid var(--fafo-violet) !important;
+  color: var(--fafo-text-primary) !important;
+}
+
+/* Focus ring — use violet so it's always visible on black */
+*:focus {
+  outline-color: var(--fafo-violet) !important;
+}
+
+/* Generic text color cleanup */
+[class*="Label_"],
+[class*="label_"],
+[class*="Text_"],
+[class*="text_"] {
+  color: var(--fafo-text-primary) !important;
+}
+
+/* Muted / secondary text */
+[class*="Subtext_"],
+[class*="subtext_"],
+[class*="Caption_"],
+[class*="caption_"] {
+  color: var(--fafo-text-secondary) !important;
+}
+
+/* Dividers / separators */
+[class*="Separator_"],
+[class*="separator_"],
+hr {
+  border-color: var(--fafo-border) !important;
+  opacity: 1 !important;
+}
+
+/* Bottom rainbow accent bar — applied to footer areas */
+[class*="Footer_"],
+[class*="footer_"] {
+  border-top: 1px solid var(--fafo-border) !important;
+  background: var(--fafo-black) !important;
+}
+[class*="Footer_"]::before,
+[class*="footer_"]::before {
+  content: '';
+  display: block;
+  height: 2px;
+  background: var(--fafo-rainbow);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}

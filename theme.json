@@ -1,0 +1,11 @@
+{
+  "name": "Cyber Neon",
+  "author": "riseordie-85",
+  "version": "v1.0",
+  "description": "A bold black theme with neon Pride flag accent colors. Features Bebas Neue typography, diagonal neon shadows on game covers, cinematic hero images, and a pride dot pattern background throughout.",
+  "target": "System-Wide",
+  "manifest_version": 8,
+  "inject": {
+    "shared.css": ["bigpicture", "QuickAccess", "MainMenu"]
+  }
+}
